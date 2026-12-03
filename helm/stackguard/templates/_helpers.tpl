@@ -87,8 +87,10 @@ azure-extensions-usage-release-identifier: {{ .Release.Name | quote }}
 {{- if .Values.secrets.databaseUrl -}}
 {{- .Values.secrets.databaseUrl -}}
 {{- else if .Values.postgres.enabled -}}
-{{- /* toString + urlquery: keep passwords as strings and URL-safe in DSN */ -}}
-{{- printf "postgresql://%s:%s@stackguard-postgres:5432/%s?sslmode=disable" (.Values.secrets.postgres.user | toString | urlquery) (.Values.secrets.postgres.password | toString | urlquery) (.Values.secrets.postgres.database | toString | urlquery) -}}
+{{- /* toString + urlquery: keep passwords as strings and URL-safe in DSN.
+     urlquery writes a space as "+", which a URL user-info part does not decode;
+     "%20" does (a literal "+" is already "%2B"). */ -}}
+{{- printf "postgresql://%s:%s@stackguard-postgres:5432/%s?sslmode=disable" (.Values.secrets.postgres.user | toString | urlquery | replace "+" "%20") (.Values.secrets.postgres.password | toString | urlquery | replace "+" "%20") (.Values.secrets.postgres.database | toString | urlquery | replace "+" "%20") -}}
 {{- else -}}
 {{- fail "postgres.enabled is false — set secrets.databaseUrl to your managed or external Postgres URL" -}}
 {{- end -}}
@@ -98,7 +100,7 @@ azure-extensions-usage-release-identifier: {{ .Release.Name | quote }}
 {{- if .Values.secrets.redisUrl -}}
 {{- .Values.secrets.redisUrl -}}
 {{- else if .Values.valkey.enabled -}}
-{{- printf "redis://%s:%s@stackguard-valkey:%v/0" (.Values.secrets.valkey.user | toString | urlquery) (.Values.secrets.valkey.password | toString | urlquery) .Values.valkey.service.port -}}
+{{- printf "redis://%s:%s@stackguard-valkey:%v/0" (.Values.secrets.valkey.user | toString | urlquery | replace "+" "%20") (.Values.secrets.valkey.password | toString | urlquery | replace "+" "%20") .Values.valkey.service.port -}}
 {{- else -}}
 {{- fail "valkey.enabled is false — set secrets.redisUrl to your managed Redis-compatible cache URL" -}}
 {{- end -}}

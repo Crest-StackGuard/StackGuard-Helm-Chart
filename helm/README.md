@@ -123,7 +123,7 @@ Pick the cloud overlay for your storage class, or set `global.storageClass` your
 
 ```bash
 helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -f values.local.yaml \
   -f values-eks.yaml
 ```
@@ -132,7 +132,7 @@ helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
 
 ```bash
 helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -f values.local.yaml \
   -f values-aks.yaml
 ```
@@ -141,7 +141,7 @@ helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
 
 ```bash
 helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -f values.local.yaml \
   -f values-gke.yaml
 ```
@@ -150,7 +150,7 @@ helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
 
 ```bash
 helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   --set global.storageClass=gp3 \
   --set secrets.stackguardSecret="$(openssl rand -hex 16)" \
   --set secrets.postgres.password="$(openssl rand -hex 16)" \
@@ -200,7 +200,7 @@ Upgrade the release and restart:
 
 ```bash
 helm upgrade stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -f values.local.yaml \
   -f values-eks.yaml
 
@@ -261,7 +261,7 @@ dashboard:
 
 ```bash
 helm upgrade stackguard oci://public.ecr.aws/stackguard-io/stackguard \
-  --version 0.3.0 \
+  --version 0.3.1 \
   -f values.local.yaml \
   -f values-eks.yaml
 
