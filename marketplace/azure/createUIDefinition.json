@@ -108,7 +108,7 @@
                 "type": "Microsoft.Compute.SizeSelector",
                 "label": "VM size",
                 "defaultValue": "Standard_D16s_v5",
-                "toolTip": "Stackguard requests about 2 vCPU and 4 GiB of memory in total (limits up to 8 vCPU and 16 GiB). Default is a 16 vCPU node; choose a smaller or larger size as needed.",
+                "toolTip": "StackGuard requests 6 vCPU and 12 GiB of memory in total (server 2/4 GiB, Postgres 2/4 GiB, dashboard 1/2 GiB, Valkey 1/2 GiB). Default is one 16 vCPU node; 8 vCPU is the practical minimum.",
                 "recommendedSizes": ["Standard_D16s_v5", "Standard_D8s_v5"],
                 "constraints": {
                   "allowedSizes": [

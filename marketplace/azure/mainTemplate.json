@@ -91,7 +91,7 @@
     },
     "vmCount": {
       "type": "int",
-      "defaultValue": 2
+      "defaultValue": 1
     },
     "dnsPrefix": {
       "type": "string",
