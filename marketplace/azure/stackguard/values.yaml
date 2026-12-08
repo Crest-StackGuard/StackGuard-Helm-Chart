@@ -93,7 +93,7 @@ dashboard:
     azureDnsLabel: ""
   resources:
     requests:
-      cpu: "1"
+      cpu: 500m
       memory: 2Gi
     limits:
       cpu: "1"
@@ -108,7 +108,7 @@ server:
     azureDnsLabel: ""
   resources:
     requests:
-      cpu: "2"
+      cpu: "1"
       memory: 4Gi
     limits:
       cpu: "2"
@@ -126,7 +126,7 @@ valkey:
     port: 6379
   resources:
     requests:
-      cpu: "1"
+      cpu: 500m
       memory: 2Gi
     limits:
       cpu: "1"
@@ -141,7 +141,7 @@ postgres:
     port: 5432
   resources:
     requests:
-      cpu: "2"
+      cpu: "1"
       memory: 4Gi
     limits:
       cpu: "2"

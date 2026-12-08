@@ -75,7 +75,7 @@ dashboard:
   nodeSelector: {}
   resources:
     requests:
-      cpu: "1"
+      cpu: 500m
       memory: 2Gi
     limits:
       cpu: "1"
@@ -91,7 +91,7 @@ server:
   nodeSelector: {}
   resources:
     requests:
-      cpu: "2"
+      cpu: "1"
       memory: 4Gi
     limits:
       cpu: "2"
@@ -110,7 +110,7 @@ valkey:
   nodeSelector: {}
   resources:
     requests:
-      cpu: "1"
+      cpu: 500m
       memory: 2Gi
     limits:
       cpu: "1"
@@ -126,7 +126,7 @@ postgres:
   nodeSelector: {}
   resources:
     requests:
-      cpu: "2"
+      cpu: "1"
       memory: 4Gi
     limits:
       cpu: "2"
