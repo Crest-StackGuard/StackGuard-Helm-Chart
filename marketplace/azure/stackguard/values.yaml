@@ -28,11 +28,11 @@ global:
       dashboard:
         registry: public.ecr.aws
         image: stackguard-io/dashboard
-        tag: "v1.1.1"
+        tag: "v1.2.2"
       server:
         registry: public.ecr.aws
         image: stackguard-io/server
-        tag: "v1.1.1"
+        tag: "v1.2.2"
       postgres:
         registry: docker.io/library
         image: postgres
@@ -66,12 +66,12 @@ images:
   dashboard:
     registry: public.ecr.aws
     repository: stackguard-io/dashboard
-    tag: "v1.1.1"
+    tag: "v1.2.2"
     pullPolicy: IfNotPresent
   server:
     registry: public.ecr.aws
     repository: stackguard-io/server
-    tag: "v1.1.1"
+    tag: "v1.2.2"
     pullPolicy: IfNotPresent
   postgres:
     registry: docker.io/library

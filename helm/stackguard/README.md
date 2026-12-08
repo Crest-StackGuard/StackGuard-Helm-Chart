@@ -21,8 +21,8 @@ helm install stackguard oci://public.ecr.aws/stackguard-io/stackguard \
 
 ## What this chart deploys
 
-- `stackguard-server` — API on port 8080 (`public.ecr.aws/stackguard-io/server:v1.1.1`)
-- `stackguard-dashboard` — UI on port 4000 (`public.ecr.aws/stackguard-io/dashboard:v1.1.1`)
+- `stackguard-server` — API on port 8080 (`public.ecr.aws/stackguard-io/server:v1.2.2`)
+- `stackguard-dashboard` — UI on port 4000 (`public.ecr.aws/stackguard-io/dashboard:v1.2.2`)
 - `stackguard-postgres` — Postgres 17
 - `stackguard-valkey` — official [`valkey/valkey:8`](https://hub.docker.com/r/valkey/valkey) (Redis-compatible cache for sessions/SSO/rate limits)
 - Optional: disable Postgres/Valkey and use managed Postgres + managed Redis-compatible cache via `secrets.databaseUrl` / `secrets.redisUrl`

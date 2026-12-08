@@ -17,7 +17,7 @@ Deploy StackGuard with a single Helm release on any Kubernetes cluster (AKS, EKS
 | Postgres                        | 5432 | No (internal only) |
 | Valkey (Redis-compatible cache) | 6379 | No (internal only) |
 
-- Server + dashboard images from public ECR (`v1.1.1`)
+- Server + dashboard images from public ECR (`v1.2.2`)
 - Postgres 17.12 and **official Valkey** [`valkey/valkey:8.1.12`](https://hub.docker.com/r/valkey/valkey)
 - Optional: disable in-cluster Postgres/Valkey and use **managed** Postgres + a **managed Redis-compatible cache** (for example Azure Database for PostgreSQL + Azure Cache for Redis) — see [Managed Postgres and cache](#managed-postgres-and-cache)
 - No license key. Open the site → enter name and email → admin approves → sign in with the emailed password
@@ -286,17 +286,17 @@ Image tags are pinned in `values.yaml`. To move to a newer StackGuard release, o
 ```yaml
 images:
   server:
-    tag: "v1.1.1"
+    tag: "v1.2.2"
   dashboard:
-    tag: "v1.1.1"
+    tag: "v1.2.2"
 ```
 
 ### Upgrading from earlier chart versions
 
-| From | What happens | What to do |
-| ---- | ------------ | ---------- |
-| 0.1.x (server + dashboard, Postgres 16.4) | `server-data-pvc` is kept. On first start an init container moves the old data (volume root mounted at `/scans`) into the new `scans/` folder. Postgres 16 data cannot be opened by Postgres 17: the `version-check` init container stops the pod with an error. | Before upgrading, add `--set images.postgres.tag=16.16` (stay on 16), or dump the database with `pg_dump` and restore it into a fresh 17 install. |
-| 0.2.x (single `stackguard-application` pod) | `application-data-pvc` leaves the chart and Helm deletes it, together with scans and reports stored there. Postgres is already 17. | Back up the volume first (for example `kubectl cp` from the running pod, or a disk snapshot), then restore into `server-data-pvc` after the upgrade. |
+| From                                        | What happens                                                                                                                                                                                                                                                     | What to do                                                                                                                                           |
+| ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.1.x (server + dashboard, Postgres 16.4)   | `server-data-pvc` is kept. On first start an init container moves the old data (volume root mounted at `/scans`) into the new `scans/` folder. Postgres 16 data cannot be opened by Postgres 17: the `version-check` init container stops the pod with an error. | Before upgrading, add `--set images.postgres.tag=16.16` (stay on 16), or dump the database with `pg_dump` and restore it into a fresh 17 install.    |
+| 0.2.x (single `stackguard-application` pod) | `application-data-pvc` leaves the chart and Helm deletes it, together with scans and reports stored there. Postgres is already 17.                                                                                                                               | Back up the volume first (for example `kubectl cp` from the running pod, or a disk snapshot), then restore into `server-data-pvc` after the upgrade. |
 
 ---
 
@@ -377,9 +377,9 @@ Infrastructure requirements (covered by [`../infrastructure/`](../infrastructure
 | `secrets.databaseUrl`         | Managed / external Postgres URL (set `postgres.enabled: false`)  |
 | `secrets.redisUrl`            | Managed Redis-compatible cache URL (set `valkey.enabled: false`) |
 | `urls.api` / `urls.dashboard` | Public URLs — set after LoadBalancers are ready                  |
-| `images.server.tag`           | Server image tag (default: `v1.1.1`)                             |
-| `images.dashboard.tag`        | Dashboard image tag (default: `v1.1.1`)                          |
-| `images.valkey`               | Official Valkey image (`valkey/valkey:8.1.12`)                        |
+| `images.server.tag`           | Server image tag (default: `v1.2.2`)                             |
+| `images.dashboard.tag`        | Dashboard image tag (default: `v1.2.2`)                          |
+| `images.valkey`               | Official Valkey image (`valkey/valkey:8.1.12`)                   |
 | `postgres.enabled`            | Bundled Postgres (default `true`)                                |
 | `valkey.enabled`              | Bundled Valkey (default `true`)                                  |
 | `server.service.type`         | Default `LoadBalancer`                                           |
@@ -398,8 +398,8 @@ Full defaults: [`stackguard/values.yaml`](stackguard/values.yaml)
 | Artifact   | URI                                             |
 | ---------- | ----------------------------------------------- |
 | Helm chart | `oci://public.ecr.aws/stackguard-io/stackguard` |
-| Server     | `public.ecr.aws/stackguard-io/server:v1.1.1`    |
-| Dashboard  | `public.ecr.aws/stackguard-io/dashboard:v1.1.1` |
+| Server     | `public.ecr.aws/stackguard-io/server:v1.2.2`    |
+| Dashboard  | `public.ecr.aws/stackguard-io/dashboard:v1.2.2` |
 | Postgres   | `postgres:17.12` (Docker Hub)                   |
 | Valkey     | `valkey/valkey:8.1.12` (official, Docker Hub)   |
 

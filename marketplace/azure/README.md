@@ -20,7 +20,21 @@ To use **managed** Azure Database for PostgreSQL + **Azure Cache for Redis** (Re
 | App CPU      | A, B       | Helm `server.resources.requests.cpu` + `limits.cpu`       |
 | App RAM      | A, B       | Helm `server.resources.requests.memory` + `limits.memory` |
 | App disk     | A, B       | Helm `server.persistence.size`                            |
-| Node VM size | **B only** | AKS Terraform `node_vm_size`                              |
+| Node VM size | **B only** | AKS Terraform `node_vm_size` / Marketplace `vmSize`       |
+
+### Allowed node VM sizes (Offer B)
+
+Pods request **3 vCPU / 12 GiB** total (can burst to 6 vCPU). Use **≥ 8 vCPU**; one node is typical.
+
+| VM size                        | vCPU | RAM (GiB) | Notes                   |
+| ------------------------------ | ---- | --------- | ----------------------- |
+| `Standard_F8s_v2`              | 8    | 16        | F-series (2 GiB / vCPU) |
+| `Standard_D8s_v5` / `D8s_v4`   | 8    | 32        | D-series (4 GiB / vCPU) |
+| `Standard_F16s_v2`             | 16   | 32        | F-series                |
+| `Standard_D16s_v5` / `D16s_v4` | 16   | 64        | D-series (UI default)   |
+| `Standard_F32s_v2`             | 32   | 64        | F-series                |
+
+**F** = leaner RAM. **D** = more headroom for kube-system.
 
 Example Helm overrides: [`../../helm/stackguard/values.marketplace.yaml.example`](../../helm/stackguard/values.marketplace.yaml.example)
 
