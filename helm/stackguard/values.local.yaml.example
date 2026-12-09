@@ -32,6 +32,6 @@ urls:
 # Image tags are pinned in values.yaml. Override to upgrade, e.g.:
 # images:
 #   server:
-#     tag: "v1.1.1"
+#     tag: "v1.2.2"
 #   dashboard:
-#     tag: "v1.1.1"
+#     tag: "v1.2.2"

@@ -17,7 +17,7 @@ Deploy StackGuard on managed Kubernetes. Same app manifests for all clouds — o
 | Postgres                        | 5432 | No (internal only) |
 | Valkey (Redis-compatible cache) | 6379 | No (internal only) |
 
-- Server + dashboard images: `public.ecr.aws/stackguard-io/server:v1.1.1` and `.../dashboard:v1.1.1`
+- Server + dashboard images: `public.ecr.aws/stackguard-io/server:v1.2.2` and `.../dashboard:v1.2.2`
 - Postgres 17 and **official Valkey** [`valkey/valkey:8`](https://hub.docker.com/r/valkey/valkey) (in-cluster by default)
 - **Optional managed data plane:** use managed Postgres + a managed Redis-compatible cache (for example Azure Database for PostgreSQL + Azure Cache for Redis) instead of the in-cluster containers — see [Managed Postgres and cache](#managed-postgres-and-cache)
 - No license key. After start, open the site, enter name and email, wait for approval, then sign in with the emailed password.

@@ -1,7 +1,7 @@
 applicationName: io.stackguard.stackguard
 publisher: "Stackguard"
 description: "Stackguard security platform - dashboard, API server, and PostgreSQL."
-version: 1.1.5 # Must be in the format #.#.#; bump for every bundle change (images v1.1.1, chart 0.3.1)
+version: 1.1.6 # Must be in the format #.#.#; bump for every bundle change (images v1.2.2, chart 0.3.2)
 helmChart: "./stackguard"
 clusterArmTemplate: "./mainTemplate.json"
 uiDefinition: "./createUIDefinition.json"

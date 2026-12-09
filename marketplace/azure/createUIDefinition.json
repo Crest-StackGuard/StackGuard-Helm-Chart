@@ -107,14 +107,23 @@
                 "name": "vmSize",
                 "type": "Microsoft.Compute.SizeSelector",
                 "label": "VM size",
-                "defaultValue": "Standard_D16s_v5",
-                "toolTip": "StackGuard requests 3 vCPU and 12 GiB of memory in total (server 1 vCPU/4 GiB, Postgres 1/4 GiB, dashboard 0.5/2 GiB, Valkey 0.5/2 GiB) and can burst to 6 vCPU. Default is one 16 vCPU node; one 8 vCPU node is the minimum.",
-                "recommendedSizes": ["Standard_D16s_v5", "Standard_D8s_v5"],
+                "defaultValue": "Standard_D8asd_v6",
+                "toolTip": "StackGuard requests 3 vCPU and 12 GiB of memory in total (server 1 vCPU/4 GiB, Postgres 1/4 GiB, dashboard 0.5/2 GiB, Valkey 0.5/2 GiB) and can burst to 6 vCPU. Pick a node with at least 8 vCPU and 32 GiB. Default is one Standard_D8asd_v6 (8 vCPU / 32 GiB). F-series: 2 GiB per vCPU (16/32, 32/64 GiB). D-series: 4 GiB per vCPU (8/32, 16/64 GiB). One node is typical.",
+                "recommendedSizes": [
+                  "Standard_D8asd_v6",
+                  "Standard_D8s_v5",
+                  "Standard_F16s_v2",
+                  "Standard_D16s_v5",
+                  "Standard_F32s_v2"
+                ],
                 "constraints": {
                   "allowedSizes": [
-                    "Standard_D16s_v5",
+                    "Standard_D8asd_v6",
+                    "Standard_F16s_v2",
+                    "Standard_F32s_v2",
                     "Standard_D8s_v5",
                     "Standard_D8s_v4",
+                    "Standard_D16s_v5",
                     "Standard_D16s_v4"
                   ],
                   "excludedSizes": []

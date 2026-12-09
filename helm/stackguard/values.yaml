@@ -43,12 +43,12 @@ images:
   dashboard:
     registry: public.ecr.aws
     repository: stackguard-io/dashboard
-    tag: v1.1.1
+    tag: v1.2.2
     pullPolicy: IfNotPresent
   server:
     registry: public.ecr.aws
     repository: stackguard-io/server
-    tag: v1.1.1
+    tag: v1.2.2
     pullPolicy: IfNotPresent
   # Postgres 17. Upgrading from chart 0.1.x (Postgres 16.4)? Set tag "16.16" or
   # migrate first — see "Upgrading" in helm/README.md.
