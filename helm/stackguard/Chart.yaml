@@ -2,7 +2,7 @@ apiVersion: v2
 name: stackguard
 description: StackGuard — server, dashboard, Postgres, and Valkey (Redis-compatible cache)
 type: application
-version: 0.3.1
+version: 0.3.2
 appVersion: "1.2.2"
 keywords:
   - stackguard

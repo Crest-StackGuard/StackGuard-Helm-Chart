@@ -24,17 +24,17 @@ To use **managed** Azure Database for PostgreSQL + **Azure Cache for Redis** (Re
 
 ### Allowed node VM sizes (Offer B)
 
-Pods request **3 vCPU / 12 GiB** total (can burst to 6 vCPU). Use **≥ 8 vCPU**; one node is typical.
+Pods request **3 vCPU / 12 GiB** total (can burst to 6 vCPU). Use **≥ 8 vCPU and ≥ 32 GiB**; one node is typical. Default: one `Standard_D8asd_v6`.
 
 | VM size                        | vCPU | RAM (GiB) | Notes                   |
 | ------------------------------ | ---- | --------- | ----------------------- |
-| `Standard_F8s_v2`              | 8    | 16        | F-series (2 GiB / vCPU) |
+| `Standard_D8asd_v6`            | 8    | 32        | D-series AMD (UI default) |
 | `Standard_D8s_v5` / `D8s_v4`   | 8    | 32        | D-series (4 GiB / vCPU) |
 | `Standard_F16s_v2`             | 16   | 32        | F-series                |
-| `Standard_D16s_v5` / `D16s_v4` | 16   | 64        | D-series (UI default)   |
+| `Standard_D16s_v5` / `D16s_v4` | 16   | 64        | D-series                |
 | `Standard_F32s_v2`             | 32   | 64        | F-series                |
 
-**F** = leaner RAM. **D** = more headroom for kube-system.
+**F** = leaner RAM (2 GiB / vCPU). **D** = more headroom for kube-system. `Standard_F8s_v2` (16 GiB) is not offered: the pods request 12 GiB, which leaves too little memory for AKS system pods.
 
 Example Helm overrides: [`../../helm/stackguard/values.marketplace.yaml.example`](../../helm/stackguard/values.marketplace.yaml.example)
 

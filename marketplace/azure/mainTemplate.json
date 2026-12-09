@@ -80,7 +80,7 @@
     },
     "vmSize": {
       "type": "string",
-      "defaultValue": "Standard_D16s_v5",
+      "defaultValue": "Standard_D8asd_v6",
       "metadata": {
         "description": "VM size for the AKS node pool."
       }
